@@ -1,0 +1,20 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+
+
+class DeleteCacheClusterMessage(SdkBaseModel):
+    cache_cluster_id: str = Field(alias="CacheClusterId")
+    """The cluster identifier for the cluster to be deleted. This parameter is not case sensitive."""
+
+    final_snapshot_identifier: Optional[str] = Field(default=UNSET, alias="FinalSnapshotIdentifier")
+    """The user-supplied name of a final cluster snapshot. This is the unique name that identifies the snapshot.
+    ElastiCache creates the snapshot, and then deletes the cluster immediately afterward."""
+
+
+class DeleteCacheClusterMessageDict(TypedDict):
+    cache_cluster_id: str
+    final_snapshot_identifier: NotRequired[str]
